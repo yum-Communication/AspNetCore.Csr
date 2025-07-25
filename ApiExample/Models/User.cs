@@ -30,4 +30,7 @@ public partial class User
 
 	[DataMember(Name = "updated_at")]
 	public DateTime UpdatedAt { get; set; } = DateTime.MinValue;
+
+	[IgnoreDataMember]
+	public int Ignored { get; set; } = 0;
 }

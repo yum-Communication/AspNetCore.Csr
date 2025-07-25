@@ -12,7 +12,7 @@ namespace AspNetCore.Csr.CodeGen;
 [Generator]
 public class Generator: IIncrementalGenerator {
 
-	private static readonly string GenSignature = "\t[global::System.CodeDom.Compiler.GeneratedCode(\"AspNetCore.Csr.CodeGen\", \"1.0.2.0\")]";
+	private static readonly string GenSignature = "\t[global::System.CodeDom.Compiler.GeneratedCode(\"AspNetCore.Csr.CodeGen\", \"1.0.7.0\")]";
 
 	private static readonly Regex rgxController = new("^(Microsoft.AspNetCore.Mvc.)?ApiController(Attribute)?$");
 	private static readonly Regex rgxService = new("^(AspNetCore.Csr.)?Service(Attribute)?$");
@@ -87,7 +87,6 @@ public class Generator: IIncrementalGenerator {
 #pragma warning disable
 #nullable enable
 using AspNetCore.Csr;
-using Microsoft.AspNetCore.Builder;
 
 namespace {{namespaceStr}} {
 
@@ -835,7 +834,7 @@ NEXT_MEMBER:
 					foreach (var attr in symbol.GetAttributes()) {
 						string attrName = attr.AttributeClass!.Name;
 						// IgnoreDataMemberの方が強い。入出力メンバとして扱わない
-						if (attrName == "IgnoreDataMemberAttribute") {
+						if (attrName == "IgnoreDataMemberAttribute" || attrName == "System.Runtime.Serialization.IgnoreDataMemberAttribute" || attrName == "IgnoreDataMember") {
 							goto ExitLoop;
 						}
 
@@ -1025,7 +1024,7 @@ ExitLoop:
 					foreach (var attr in symbol.GetAttributes()) {
 						string attrName = attr.AttributeClass!.Name;
 						// IgnoreDataMemberの方が強い。入出力メンバとして扱わない
-						if (attrName == "IgnoreDataMemberAttribute") {
+						if (attrName == "IgnoreDataMemberAttribute" || attrName == "System.Runtime.Serialization.IgnoreDataMemberAttribute" || attrName == "IgnoreDataMember") {
 							goto ExitLoop;
 						}
 
@@ -1594,7 +1593,7 @@ ExitLoop:
 
 					var attrDataCns = a.ConstructorArguments.First();
 					attributeName = an;
-					return attrDataCns.Value?.ToString();
+					return attrDataCns.Value != null ? attrDataCns.Value.ToString() + "\n": null;
 				}
 			}
 		}
