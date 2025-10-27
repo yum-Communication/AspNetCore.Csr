@@ -12,7 +12,7 @@ namespace AspNetCore.Csr.CodeGen;
 [Generator]
 public class Generator: IIncrementalGenerator {
 
-	private static readonly string GenSignature = "\t[global::System.CodeDom.Compiler.GeneratedCode(\"AspNetCore.Csr.CodeGen\", \"1.0.7.0\")]";
+	private static readonly string GenSignature = "\t[global::System.CodeDom.Compiler.GeneratedCode(\"AspNetCore.Csr.CodeGen\", \"1.0.8.0\")]";
 
 	private static readonly Regex rgxController = new("^(Microsoft.AspNetCore.Mvc.)?ApiController(Attribute)?$");
 	private static readonly Regex rgxService = new("^(AspNetCore.Csr.)?Service(Attribute)?$");

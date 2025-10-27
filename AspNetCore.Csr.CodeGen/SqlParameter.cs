@@ -27,7 +27,7 @@ internal class SqlParameter {
 	public string Name { get; }
 	public string DbType { get; }
 
-	private static Regex RegexName = new("^[_.0-9A-Za-z]+");
+	private static Regex RegexName = new("^[().0-9A-Z_a-z\\[\\]]+");
 	private static Regex RegexType = new("type=([A-Za-z]+)");
 
 	/// <summary>
