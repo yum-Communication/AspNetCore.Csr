@@ -1480,6 +1480,7 @@ ExitLoop:
 					// メソッドの引数にDbCommandがある
 					genText.Append($$"""
 			var gen_cmd = {{argDbCommand}};
+			gen_cmd.Parameters.Clear();
 
 """);
 				} else {
