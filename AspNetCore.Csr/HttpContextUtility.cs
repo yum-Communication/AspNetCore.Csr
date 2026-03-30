@@ -161,6 +161,14 @@ public static class HttpContextUtility {
 		throw new ArgumentException(name + " required integer value. :'" + s[0] + "'");
 	}
 
+	public static short ToShortNotNull(this StringValues s, string name) {
+		if (s.Count == 0) { throw new ArgumentNullException(name + " is NOT NULL"); }
+		if (short.TryParse(s[0], out var ret)) {
+			return ret;
+		}
+		throw new ArgumentException(name + " required short integer value. :'" + s[0] + "'");
+	}
+
 	public static long ToLongNotNull(this StringValues s, string name) {
 		if (s.Count == 0) { throw new ArgumentNullException(name + " is NOT NULL"); }
 		if (long.TryParse(s[0], out var ret)) {
@@ -230,6 +238,14 @@ public static class HttpContextUtility {
 			return ret;
 		}
 		throw new ArgumentException(name + " required integer value. :'" + s[0] + "'");
+	}
+
+	public static short? ToShort(this StringValues s, string name) {
+		if (s.Count == 0) { return null; }
+		if (short.TryParse(s[0], out var ret)) {
+			return ret;
+		}
+		throw new ArgumentException(name + " required short integer value. :'" + s[0] + "'");
 	}
 
 	public static long? ToLong(this StringValues s, string name) {
@@ -302,6 +318,18 @@ public static class HttpContextUtility {
 		for (int i = 0; i < z; ++z) {
 			if (!int.TryParse(s[i], out ret[i])) {
 				throw new ArgumentException(name + " required integer value. :'" + s[i] + "'");
+			}
+		}
+		return ret;
+	}
+
+	public static short[] ToShortArray(this StringValues s, string name) {
+		if (s.Count == 0) { return []; }
+		int z = s.Count;
+		short[] ret = new short[z];
+		for (int i = 0; i < z; ++z) {
+			if (!short.TryParse(s[i], out ret[i])) {
+				throw new ArgumentException(name + " required short value. :'" + s[i] + "'");
 			}
 		}
 		return ret;

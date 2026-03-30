@@ -14,6 +14,16 @@ public static class JsonHelper {
 		return defValue;
 	}
 
+	public static short? ReadInt16(this JsonElement je, string key) {
+		if (je.TryGetProperty(key, out var val)) {
+
+			if (val.TryGetInt16(out var result)) {
+				return result;
+			}
+		}
+		return null;
+	}
+
 	public static int? ReadInt32(this JsonElement je, string key) {
 		if (je.TryGetProperty(key, out var val)) {
 
@@ -226,6 +236,18 @@ public static class JsonHelper {
 
 	public static void WriteValue(Stream s, bool v) {
 		byte[] b = v ? strTrue : strFalse;
+		s.Write(b, 0, b.Length);
+	}
+
+	public static void WriteValue(Stream s, short? v) {
+		if (v != null) {
+			byte[] b = Encoding.UTF8.GetBytes(v.Value.ToString()!);
+			s.Write(b, 0, b.Length);
+		}
+	}
+
+	public static void WriteValue(Stream s, short v) {
+		byte[] b = Encoding.UTF8.GetBytes(v.ToString());
 		s.Write(b, 0, b.Length);
 	}
 

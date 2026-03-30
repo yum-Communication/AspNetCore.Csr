@@ -666,6 +666,18 @@ NEXT_MEMBER:
 							}
 							break;
 
+						case "Short":
+						case "short":
+							if (isArray) {
+								argText.Append($"\n\t\t\t\tHttpContextUtility.ToShortArray(o_{paramName}, \"{paramName}\")");
+							} else if (paramType.NullableAnnotation != NullableAnnotation.None) {
+								// NOT NULL
+								argText.Append($"\n\t\t\t\tHttpContextUtility.ToShortNotNull(o_{paramName}, \"{paramName}\")");
+							} else {
+								argText.Append($"\n\t\t\t\tHttpContextUtility.ToShort(o_{paramName})");
+							}
+							break;
+
 						case "Long":
 						case "long":
 							if (isArray) {
@@ -883,6 +895,11 @@ NEXT_MEMBER:
 						genText.Append($"\t\t\tint? a_{it.Name} = JsonHelper.ReadInt32(je, \"{dataMemberName}\");\n");
 						break;
 
+					case "Short":
+					case "short":
+						genText.Append($"\t\t\tshort? a_{it.Name} = JsonHelper.ReadInt16(je, \"{dataMemberName}\");\n");
+						break;
+
 					case "Long":
 					case "long":
 						genText.Append($"\t\t\tlong? a_{it.Name} = JsonHelper.ReadInt64(je, \"{dataMemberName}\");\n");
@@ -970,6 +987,10 @@ ExitLoop:
 			genText.Append("jc.GetInt32()");
 			break;
 
+		case "short":
+			genText.Append("jc.GetInt16()");
+			break;
+
 		case "long":
 			genText.Append("jc.GetInt64()");
 			break;
@@ -1052,12 +1073,14 @@ ExitLoop:
 					case "Double":
 					case "Float":
 					case "Int":
+					case "Short":
 					case "Long":
 					case "bool":
 					case "decimal":
 					case "double":
 					case "float":
 					case "int":
+					case "short":
 					case "long":
 					case "String":
 					case "string":
@@ -1209,6 +1232,8 @@ ExitLoop:
 				switch (TypeName) {
 				case "Int":
 					return "Int32";
+				case "Short":
+					return "Int16";
 				case "Long":
 					return "Int64";
 				case "Bool":
